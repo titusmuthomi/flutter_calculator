@@ -1,16 +1,46 @@
-# tito_calc (Hesabu)
+# Hesabu (tito_calc)
 
-A simple Flutter calculator supporting +, -, ×, ÷, decimals, Del and C.
+A calculator app built with Flutter: basic arithmetic, a scientific keypad,
+calculation history and light/dark themes. It has no third-party runtime
+dependencies; expressions are evaluated by a small built-in parser.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Arithmetic: `+`, `-`, `×`, `÷`, decimals, parentheses.
+- Editing: `C` (clear), `⌫` (backspace, removes a whole function such as
+  `sin(` at once), `±` (toggle sign of the current number), `%` (divides by 100).
+- Scientific keys (toggle with the function icon in the app bar): `sin`, `cos`,
+  `tan`, `ln`, `log` (base 10), `√`, `xʸ`, `x!`, `π`, `e`, with a DEG/RAD switch.
+- Live preview of the result while typing; press `=` to commit it.
+- Continue calculating from a result (press an operator), or start fresh by
+  typing a digit.
+- History (clock icon): the last 50 calculations; tap one to reuse its result,
+  or clear the list.
+- Light and dark theme (toggle in the app bar; follows the system by default).
+- Friendly errors instead of crashes: division by zero, `√` of a negative
+  number, `ln(0)`, invalid factorial input, malformed expressions.
 
-A few resources to get you started if this is your first Flutter project:
+Details: trailing operators are ignored on `=` and missing `)` are added
+automatically; implicit multiplication is inserted (`2(3)` becomes `2×(3)`);
+`%` is a plain divide by 100 (`200×10%` is 20; `50+10%` is 50.1); results are
+rounded to 12 significant digits (`0.1+0.2` shows `0.3`); expressions are
+limited to 100 characters. History is kept in memory only.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Project layout
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/calculator_logic.dart` - `ExpressionEvaluator` (recursive-descent
+  parser), `CalculatorModel` (input state machine, history) and
+  `CalculatorException`. Pure Dart, no Flutter imports.
+- `lib/main.dart` - `MyApp` (theme) and `SimpleCalculator` (UI).
+- `test/calculator_logic_test.dart` - unit tests for the evaluator and model.
+- `test/widget_test.dart` - widget tests for the UI flows.
+
+## Running
+
+```
+flutter pub get
+flutter run
+flutter test
+```
+
+Requires Flutter with Dart >= 2.19.2 and < 3.0.0 (see `pubspec.yaml`).
