@@ -51,9 +51,7 @@ android {
     }
 
     defaultConfig {
-        // Application ID; change it (and the manifest/Kotlin package) before publishing:
-        // https://developer.android.com/studio/build/application-id.html
-        applicationId "com.example.tito_calc"
+        applicationId "com.hesabu.calculator"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion

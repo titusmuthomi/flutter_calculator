@@ -67,9 +67,11 @@ exists, and with the debug key otherwise so `flutter run --release` works.
 
 - History and theme choice are not persisted between launches.
 - `%` always divides by 100 (no "percentage of the left operand" behaviour).
-- The Android application ID is still the template value
-  `com.example.tito_calc`; pick your own before publishing (it also appears in
-  the manifest and Kotlin sources, so it is not changed automatically).
+- The application/bundle ID is `com.hesabu.calculator` on Android, iOS, macOS
+  and Linux. Change it everywhere if you publish under your own domain. The Dart
+  package name stays `tito_calc`.
+- Release signing needs your own keystore (`android/key.properties`); store
+  signing and app-store accounts cannot be provided in the repository.
 - The `TODO` comments in `linux/flutter/CMakeLists.txt` and
   `windows/flutter/CMakeLists.txt` come from the Flutter tool's generated
   templates and are overwritten by it, so they are left as they are.
