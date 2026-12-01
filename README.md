@@ -1,6 +1,6 @@
-# tito_calc
+# tito_calc (Hesabu)
 
-A new Flutter project.
+A simple Flutter calculator supporting +, -, ×, ÷, decimals, Del and C.
 
 ## Getting Started
 

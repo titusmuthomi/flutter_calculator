@@ -8,11 +8,10 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Hesabu',
       debugShowCheckedModeBanner: false,
       home: SimpleCalculator(),
     );
@@ -29,11 +28,10 @@ class SimpleCalculator extends StatefulWidget {
 class _SimpleCalculatorState extends State<SimpleCalculator> {
   String equation = "0";
   String results = "0";
-  String expression = "";
   double equationFontSize = 38.0;
   double resultFontSize = 48.0;
 
-  buttonPressed(String buttonText) {
+  void buttonPressed(String buttonText) {
     setState(() {
       if (buttonText == 'C') {
         equation = "0";
@@ -51,16 +49,21 @@ class _SimpleCalculatorState extends State<SimpleCalculator> {
         equationFontSize = 38.0;
         resultFontSize = 48.0;
 
-        //
-        expression = equation;
-        expression = expression.replaceAll('×', '*');
-        expression = expression.replaceAll('÷', '/');
+        final expression =
+            equation.replaceAll('×', '*').replaceAll('÷', '/');
         // solve
         try {
           Parser p = Parser();
           Expression exp = p.parse(expression);
           ContextModel cm = ContextModel();
-          results = '${exp.evaluate(EvaluationType.REAL, cm)}';
+          final value = exp.evaluate(EvaluationType.REAL, cm) as double;
+          if (value.isNaN || value.isInfinite) {
+            results = 'Error';
+          } else if (value == value.truncateToDouble() && value.abs() < 1e15) {
+            results = value.toInt().toString();
+          } else {
+            results = value.toString();
+          }
         } catch (e) {
           results = 'Error';
         }
@@ -90,7 +93,7 @@ class _SimpleCalculatorState extends State<SimpleCalculator> {
             padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Text(
               equation,
-              style: const TextStyle(fontSize: 38),
+              style: TextStyle(fontSize: equationFontSize),
             ),
           ),
           Container(
@@ -98,14 +101,14 @@ class _SimpleCalculatorState extends State<SimpleCalculator> {
             padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
             child: Text(
               results,
-              style: const TextStyle(fontSize: 48),
+              style: TextStyle(fontSize: resultFontSize),
             ),
           ),
           const Expanded(child: Divider()),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
+              SizedBox(
                 width: MediaQuery.of(context).size.width * 0.75,
                 child: Table(
                   children: [
@@ -137,7 +140,7 @@ class _SimpleCalculatorState extends State<SimpleCalculator> {
                   ],
                 ),
               ),
-              Container(
+              SizedBox(
                   width: MediaQuery.of(context).size.width * 0.25,
                   child: Table(children: [
                     TableRow(children: [
