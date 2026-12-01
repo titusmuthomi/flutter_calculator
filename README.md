@@ -35,12 +35,42 @@ limited to 100 characters. History is kept in memory only.
 - `test/calculator_logic_test.dart` - unit tests for the evaluator and model.
 - `test/widget_test.dart` - widget tests for the UI flows.
 
-## Running
+## Setup
 
-```
-flutter pub get
-flutter run
-flutter test
-```
+1. Install Flutter (a release bundling Dart >= 2.19.2 and < 3.0.0, matching the
+   `sdk` constraint in `pubspec.yaml`) and run `flutter doctor`.
+2. `flutter pub get`
+3. `flutter run` (pick a device or `-d chrome`), or `flutter build apk` /
+   `flutter build web`.
 
-Requires Flutter with Dart >= 2.19.2 and < 3.0.0 (see `pubspec.yaml`).
+## Tests
+
+`flutter test` runs both suites:
+
+- `test/calculator_logic_test.dart`: evaluator (precedence, unary minus, power,
+  percent, factorial, functions, DEG/RAD, number formatting, every error) and
+  model (digit/dot/operator rules, backspace, sign toggle, history cap,
+  parentheses, preview, length limit).
+- `test/widget_test.dart`: calculating, clearing, backspace/sign/percent, error
+  display, scientific panel and DEG/RAD switch, history sheet, theme toggle.
+
+The test suites were written without access to a Flutter toolchain and have
+only been checked by reading; run them once after cloning.
+
+## Release signing (Android)
+
+Release builds are signed with `android/key.properties` (keys `storeFile`,
+`storePassword`, `keyAlias`, `keyPassword`; the file is git-ignored) when it
+exists, and with the debug key otherwise so `flutter run --release` works.
+
+## Known limitations
+
+- History and theme choice are not persisted between launches.
+- `%` always divides by 100 (no "percentage of the left operand" behaviour).
+- The Android application ID is still the template value
+  `com.example.tito_calc`; pick your own before publishing (it also appears in
+  the manifest and Kotlin sources, so it is not changed automatically).
+- The `TODO` comments in `linux/flutter/CMakeLists.txt` and
+  `windows/flutter/CMakeLists.txt` come from the Flutter tool's generated
+  templates and are overwritten by it, so they are left as they are.
+- Results are limited to 12 significant digits (double precision).
