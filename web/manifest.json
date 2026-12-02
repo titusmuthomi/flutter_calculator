@@ -1,11 +1,11 @@
 {
-    "name": "Hesabu",
-    "short_name": "Hesabu",
+    "name": "tito_calc",
+    "short_name": "tito_calc",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Hesabu, a scientific calculator.",
+    "description": "A new Flutter project.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
