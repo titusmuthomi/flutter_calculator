@@ -1,4 +1,4 @@
-package com.example.tito_calc
+package com.hesabu.calculator
 
 import io.flutter.embedding.android.FlutterActivity
 
